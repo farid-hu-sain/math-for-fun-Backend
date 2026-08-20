@@ -1,0 +1,21 @@
+model User {
+  id       String @id @default(uuid())
+  email    String @unique
+  password String?
+  username String
+  avatar   String?
+  provider AuthProvider
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  profile       Profile?
+  quizSessions  QuizSession[]
+  analytics     Analytics[]
+  favorites     Favorite[]
+  tutorSessions TutorSession[]
+  passwordResets PasswordReset[]
+
+  refreshSessions RefreshSession[]
+}

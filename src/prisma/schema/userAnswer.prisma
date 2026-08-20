@@ -1,0 +1,16 @@
+model UserAnswer {
+
+  id            String @id @default(uuid())
+
+  quizId        String
+  quiz          QuizSession @relation(fields: [quizId], references: [id])
+
+  questionId    String
+  question      Question @relation(fields: [questionId], references: [id])
+
+  selected      OptionLabel
+
+  isCorrect     Boolean
+
+  createdAt     DateTime @default(now())
+}

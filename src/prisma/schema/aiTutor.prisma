@@ -1,0 +1,33 @@
+model TutorTopic {
+  id String @id @default(uuid())
+
+  educationLevelId String
+  gradeId          String
+
+  name           String
+  normalizedName String
+  description    String?
+
+  minimumEducationLevel String?
+  minimumGrade          Int?
+  maximumGrade          Int?
+
+  prerequisites Json?
+
+  source   TutorTopicSource @default(AI_GENERATED)
+  isActive Boolean          @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  educationLevel EducationLevel @relation(fields: [educationLevelId],references: [id],onDelete: Cascade)
+
+  grade Grade @relation(fields: [gradeId],references: [id],onDelete: Cascade)
+
+  sessions TutorSession[]
+
+  @@unique([gradeId, normalizedName])
+  @@index([educationLevelId])
+  @@index([gradeId])
+  @@index([isActive])
+}

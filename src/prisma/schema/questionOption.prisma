@@ -1,0 +1,13 @@
+model QuestionOption {
+
+  id          String @id @default(uuid())
+
+  questionId  String
+  question    Question @relation(fields: [questionId], references: [id])
+
+  label       OptionLabel
+
+  content     String @db.Text
+
+  @@unique([questionId, label])
+}

@@ -1,0 +1,12 @@
+model QuizQuestion {
+
+  quizId      String
+  questionId  String
+
+  number      Int
+
+  quiz         QuizSession @relation(fields: [quizId], references: [id])
+  question     Question @relation(fields: [questionId], references: [id])
+
+  @@id([quizId, questionId])
+}

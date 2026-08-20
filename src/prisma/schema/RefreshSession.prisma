@@ -1,0 +1,18 @@
+model RefreshSession {
+  id String @id @default(uuid())
+
+  userId String
+  user   User @relation(  fields: [userId],  references: [id],  onDelete: Cascade)
+
+  tokenHash String
+
+  expiresAt DateTime
+
+  revokedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@index([expiresAt])
+}

@@ -1,0 +1,44 @@
+model Profile {
+  id     String @id @default(uuid())
+
+  userId String @unique
+  user   User   @relation(  fields: [userId],  references: [id],  onDelete: Cascade)
+
+  // =====================================================
+  // QUIZ SUMMARY
+  // =====================================================
+
+  totalQuiz     Int @default(0)
+  totalQuestion Int @default(0)
+  totalCorrect  Int @default(0)
+  totalWrong    Int @default(0)
+
+  totalScore    Float @default(0)
+  highestScore  Float @default(0)
+
+  // =====================================================
+  // LEARNING ACTIVITY
+  // =====================================================
+
+  totalStudyTime Int @default(0)
+
+  currentStreak Int @default(0)
+  longestStreak Int @default(0)
+
+  lastStudyAt DateTime?
+
+  // =====================================================
+  // PREFERENCE
+  // =====================================================
+
+  favoriteGradeId String?
+
+  favoriteGrade Grade? @relation(  fields: [favoriteGradeId],  references: [id],  onDelete: SetNull)
+
+  // =====================================================
+  // TIMESTAMPS
+  // =====================================================
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

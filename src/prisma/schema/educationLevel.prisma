@@ -1,0 +1,11 @@
+model EducationLevel {
+  id   String @id @default(uuid())
+  name String @unique
+
+  grades        Grade[]
+  tutorTopics   TutorTopic[]
+  tutorSessions TutorSession[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,12 @@
+model TutorMessage {
+  id        String           @id @default(uuid())
+  sessionId String
+  role      TutorMessageRole
+  content   String
+
+  createdAt DateTime @default(now())
+
+  session TutorSession @relation(fields: [sessionId],references: [id],onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
+}

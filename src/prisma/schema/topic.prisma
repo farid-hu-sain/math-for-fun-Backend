@@ -1,0 +1,16 @@
+model Topic {
+  id String @id @default(uuid())
+
+  gradeId String
+  grade   Grade @relation(fields: [gradeId], references: [id])
+
+  name String
+
+  questions Question[]
+  analytics Analytics[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([gradeId, name])
+}

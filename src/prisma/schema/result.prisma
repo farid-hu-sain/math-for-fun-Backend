@@ -1,0 +1,19 @@
+model Result {
+
+  id            String @id @default(uuid())
+
+  quizId        String @unique
+  quiz          QuizSession @relation(fields: [quizId], references: [id])
+
+  score         Float
+
+  correct       Int
+
+  wrong         Int
+
+  percentage    Float
+
+  duration      Int
+
+  createdAt     DateTime @default(now())
+}

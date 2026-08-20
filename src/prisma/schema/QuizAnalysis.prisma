@@ -1,0 +1,19 @@
+model QuizAnalysis {
+  id                  String       @id @default(uuid())
+
+  quizId              String       @unique
+  quiz                QuizSession  @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  abilityLevel        AbilityLevel
+  summary             String       @db.Text
+
+  strengths           Json
+  weaknesses          Json
+  recommendations     Json
+  suggestedTopics     Json
+
+  suggestedDifficulty Difficulty?
+
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+}

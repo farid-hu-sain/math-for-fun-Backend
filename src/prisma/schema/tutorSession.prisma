@@ -1,0 +1,48 @@
+model TutorSession {
+  id     String @id @default(uuid())
+  userId String
+
+  educationLevelId String
+  gradeId          String
+
+  tutorTopicId String?
+
+  customTopic     String?
+  normalizedTopic String
+
+  title String
+
+  learningGoal       TutorLearningGoal
+  understandingLevel TutorUnderstandingLevel
+
+  levelMatch       TutorLevelMatch
+  validationAction TutorValidationAction
+
+  validationMessage String?
+  recommendedLevel  String?
+  recommendedGrade  Int?
+
+  prerequisites Json?
+
+  summary String?
+
+  isSaved Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId],references: [id],onDelete: Cascade)
+
+  educationLevel    EducationLevel @relation(fields: [educationLevelId], references: [id])
+
+  grade Grade @relation(fields: [gradeId],references: [id])
+
+  tutorTopic TutorTopic? @relation(fields: [tutorTopicId],references: [id],onDelete: SetNull)
+
+  messages TutorMessage[]
+
+  @@index([userId, updatedAt])
+  @@index([userId, isSaved])
+  @@index([gradeId])
+  @@index([tutorTopicId])
+}

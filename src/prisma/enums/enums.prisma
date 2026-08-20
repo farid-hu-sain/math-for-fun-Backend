@@ -1,0 +1,72 @@
+enum AuthProvider {
+  EMAIL
+  GOOGLE
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+  MIX
+  NIGHTMARE
+}
+
+enum QuizStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum OptionLabel {
+  A
+  B
+  C
+  D
+}
+
+enum AbilityLevel {
+  NEEDS_IMPROVEMENT
+  BASIC
+  GOOD
+  EXCELLENT
+}
+enum TutorMessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+enum TutorTopicSource {
+  SYSTEM
+  AI_GENERATED
+  USER_CUSTOM
+}
+
+enum TutorLevelMatch {
+  MATCH
+  SLIGHTLY_ABOVE
+  FAR_ABOVE
+  BELOW_LEVEL
+  UNKNOWN
+}
+
+enum TutorValidationAction {
+  START
+  START_WITH_WARNING
+  OFFER_FOUNDATION_PATH
+  ASK_CLARIFICATION
+}
+
+enum TutorLearningGoal {
+  LEARN_FROM_SCRATCH
+  UNDERSTAND_CONCEPT
+  EXAM_PREPARATION
+  PRACTICE_PROBLEMS
+  DISCUSS_PROBLEM
+}
+
+enum TutorUnderstandingLevel {
+  BEGINNER
+  BASIC
+  INTERMEDIATE
+  ADVANCED
+}
